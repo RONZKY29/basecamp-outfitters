@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basecamp Outfitters — Gear for the trail</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ea;--surface:#fffdf7;--ink:#1d2b1f;--muted:#5d6b5f;--accent:#2e6b3e;--accent-dark:#1f4c2c;--line:#ddd6c4;--warn:#9a6b1f;--warn-bg:#fdf3dd;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.mono{font-family:'JetBrains Mono',monospace}
+header{position:sticky;top:0;z-index:50;background:rgba(246,243,234,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--accent-dark)}
+.cart-pill{background:var(--accent);color:#fff;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;transition:transform .2s}
+.cart-pill.pop{transform:scale(1.12)}
+main{max-width:1100px;margin:0 auto;padding:0 24px 80px}
+.hero{padding:72px 0 40px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Fraunces,serif;font-size:clamp(40px,6vw,64px);line-height:1.05;margin:12px 0 16px}
+h1 em{color:var(--accent);font-style:italic}
+.hero p{max-width:560px;color:var(--muted);font-size:17px;line-height:1.6}
+.alert{background:var(--warn-bg);border:1px solid #e8d4a8;border-radius:16px;padding:16px 20px;margin:32px 0}
+.alert .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--warn);margin-bottom:10px}
+.chip{display:inline-block;border:1px solid #e3cf9e;border-radius:999px;padding:5px 14px;font-size:13px;color:#7a5614;margin:3px 6px 3px 0;background:#fff9ec}
+.filters{display:flex;gap:8px;margin:36px 0 24px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 20px;font-size:14px;cursor:pointer;color:var(--muted);transition:.2s}
+.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .25s,box-shadow .25s;opacity:0;transform:translateY(16px);animation:rise .5s forwards}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(31,76,44,.12)}
+@keyframes rise{to{opacity:1;transform:none}}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.card .emoji{font-size:38px}
+.stock{font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:999px;padding:3px 10px;background:#e6efe4;color:var(--accent-dark)}
+.stock.low{background:var(--warn-bg);color:var(--warn)}
+.card h3{font-size:17px;margin-bottom:4px}
+.card .meta{font-size:12px;color:var(--muted);margin-bottom:16px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:Fraunces,serif;font-size:22px;font-weight:700}
+.add{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.add:hover{background:var(--accent-dark)}
+.add.added{background:var(--accent-dark)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:56px}
+.panel h2{font-family:Fraunces,serif;font-size:24px;margin-bottom:14px}
+.panel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.panel li{color:var(--muted);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:28px;text-align:center;font-size:14px;color:var(--muted)}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+.badge{position:fixed;bottom:18px;right:18px;background:var(--ink);color:#f6f3ea;font-family:'JetBrains Mono',monospace;font-size:11px;padding:8px 14px;border-radius:999px;opacity:.85}
+.toast{position:fixed;bottom:64px;right:18px;background:var(--accent-dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <span class="logo">⛰ Basecamp Outfitters</span>
+  <span class="cart-pill" id="cart">🛒 0 · $0.00</span>
+</div></header>
+<main>
+  <section class="hero">
+    <p class="kicker">Demo store · sample data</p>
+    <h1>Gear that moves.<br><em>Inventory that thinks.</em></h1>
+    <p>A sample storefront wired to real automation patterns: live stock levels, sales velocity, and reorder alerts — the signals Ron's data pipelines track daily for real e-commerce brands.</p>
+  </section>
+
+  <div class="alert">
+    <p class="t">⚡ Automated stockout alert</p>
+    <div id="alerts"></div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="panel">
+    <h2>What gets automated here</h2>
+    <ul>
+      <li>→ Daily sales & traffic pulls via marketplace APIs (Amazon SP-API, Shopify)</li>
+      <li>→ Stockout prediction from sales velocity, with reorder alerts</li>
+      <li>→ Weekly performance reports written and emailed automatically</li>
+      <li>→ Chat-queryable data: “how did we do last week?” answered by AI</li>
+    </ul>
+  </div>
+</main>
+<footer>Demo built by Ron Manguiat · <a href="https://portfolio-website-five-delta-67.vercel.app/#contact">Automate your store →</a></footer>
+<span class="badge">live demo — sample data</span>
+<div class="toast" id="toast"></div>
+<script>
+const PRODUCTS=[
+ {id:1,name:"Trail Runner Pro",price:129,cat:"Footwear",emoji:"👟",stock:42,vel:6},
+ {id:2,name:"Summit Backpack 30L",price:89,cat:"Gear",emoji:"🎒",stock:11,vel:4},
+ {id:3,name:"Thermal Flask 1L",price:34,cat:"Gear",emoji:"🥤",stock:120,vel:9},
+ {id:4,name:"Merino Base Layer",price:58,cat:"Apparel",emoji:"👕",stock:7,vel:5},
+ {id:5,name:"Camp Lantern Mini",price:24,cat:"Gear",emoji:"🏮",stock:64,vel:3},
+ {id:6,name:"Alpine Jacket",price:189,cat:"Apparel",emoji:"🧥",stock:18,vel:2}];
+let cart={},cat="All";
+const cats=["All","Footwear","Gear","Apparel"];
+const $=id=>document.getElementById(id);
+function renderAlerts(){$("alerts").innerHTML=PRODUCTS.filter(p=>p.stock/p.vel<7)
+ .map(p=>`<span class="chip">${p.emoji} ${p.name}: ${Math.floor(p.stock/p.vel)} days of cover → reorder triggered</span>`).join("")}
+function renderFilters(){$("filters").innerHTML=cats.map(c=>
+ `<button class="${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){cat=c;renderFilters();renderGrid()}
+function renderGrid(){$("grid").innerHTML=PRODUCTS.filter(p=>cat==="All"||p.cat===cat).map((p,i)=>`
+ <div class="card" style="animation-delay:${i*70}ms">
+  <div class="top"><span class="emoji">${p.emoji}</span>
+   <span class="stock ${p.stock/p.vel<7?'low':''}">${p.stock} in stock</span></div>
+  <h3>${p.name}</h3><p class="meta">${p.cat} · ${p.vel} sold/day</p>
+  <div class="row"><span class="price">$${p.price}</span>
+   <button class="add" onclick="add(${p.id},this)">Add to cart</button></div>
+ </div>`).join("")}
+function add(id,btn){cart[id]=(cart[id]||0)+1;updateCart();
+ btn.textContent="✓ Added";btn.classList.add("added");
+ setTimeout(()=>{btn.textContent="Add to cart";btn.classList.remove("added")},900);
+ const p=PRODUCTS.find(x=>x.id===id);toast(`${p.emoji} ${p.name} added — order event logged`)}
+function updateCart(){const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ const t=Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS.find(p=>p.id==id).price*q,0);
+ const el=$("cart");el.textContent=`🛒 ${n} · $${t.toFixed(2)}`;
+ el.classList.add("pop");setTimeout(()=>el.classList.remove("pop"),200)}
+let toastTimer;function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+renderAlerts();renderFilters();renderGrid();
+</script>
+</body>
+</html>
