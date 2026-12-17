@@ -3,121 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Basecamp Outfitters — Gear for the trail</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Basecamp Outfitters — Gear that sells itself</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ea;--surface:#fffdf7;--ink:#1d2b1f;--muted:#5d6b5f;--accent:#2e6b3e;--accent-dark:#1f4c2c;--line:#ddd6c4;--warn:#9a6b1f;--warn-bg:#fdf3dd;}
+:root{--bg0:#070f2e;--bg1:#1b1b7a;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.11);--line:rgba(255,255,255,.14);--ink:#f2f3ff;--muted:#a9abd6;--lime:#d6ff3f;--blue:#2447ff;--blue-soft:#6e86ff;--warn:#ffb03f;--bad:#ff5f6e;}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink)}
+body{font-family:Inter,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg0) 0%,#141566 45%,#2a2aa0 100%);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px}
 button{font-family:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:50;background:rgba(246,243,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{max-width:1100px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--accent-dark)}
-.cart-pill{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;transition:transform .2s}
-.cart-pill.pop{transform:scale(1.12)}
-main{max-width:1100px;margin:0 auto;padding:0 24px 80px}
-.hero{padding:64px 0 36px;position:relative}
-#bg3d{position:absolute;right:-40px;top:10px;width:min(420px,45vw);height:340px;pointer-events:none;opacity:.9}
-@media(max-width:760px){#bg3d{opacity:.25;right:-80px}}
-.simtag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-dark);background:#e6efe4;border-radius:999px;padding:6px 16px}
-.simtag .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.25}}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
-h1{font-family:Fraunces,serif;font-size:clamp(38px,6vw,60px);line-height:1.05;margin:12px 0 16px}
-h1 em{color:var(--accent);font-style:italic}
-.hero p{max-width:560px;color:var(--muted);font-size:17px;line-height:1.6}
-.alert{background:var(--warn-bg);border:1px solid #e8d4a8;border-radius:16px;padding:16px 20px;margin:28px 0}
-.alert .t{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--warn);margin-bottom:10px}
-.chip{display:inline-block;border:1px solid #e3cf9e;border-radius:999px;padding:5px 14px;font-size:13px;color:#7a5614;margin:3px 6px 3px 0;background:#fff9ec}
-.toolbar{display:flex;gap:10px;margin:32px 0 20px;flex-wrap:wrap;align-items:center}
-.toolbar input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;background:var(--surface);font-family:inherit;color:var(--ink)}
-.toolbar select{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;background:var(--surface);font-family:inherit;color:var(--muted)}
+.mono{font-family:'JetBrains Mono',monospace}
+header{position:sticky;top:0;z-index:50;background:rgba(7,15,46,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1140px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo span{color:var(--lime)}
+.cart-pill{background:#fff;color:#0b0d12;border:none;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:700;transition:transform .2s}
+.cart-pill.pop{transform:scale(1.1)}
+main{max-width:1140px;margin:0 auto;padding:0 24px 90px;position:relative}
+.hero{padding:70px 0 30px;position:relative}
+#bg3d{position:absolute;right:-50px;top:0;width:min(440px,46vw);height:360px;pointer-events:none;opacity:.9}
+@media(max-width:760px){#bg3d{opacity:.2;right:-110px}}
+.pill-badge{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;color:var(--ink)}
+.pill-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{font-size:clamp(42px,6.5vw,72px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:20px 0 18px}
+h1 .soft{color:#b9bdf3}
+.hero p.lead{max-width:540px;color:var(--muted);font-size:17px;line-height:1.6}
+/* KPI strip */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:40px 0 10px}
+.kpi{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(8px);transition:transform .25s,background .25s}
+.kpi:hover{transform:translateY(-4px);background:var(--glass2)}
+.kpi .k-head{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:10px}
+.kpi .k-ic{width:24px;height:24px;border-radius:7px;background:var(--glass2);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.kpi .k-val{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.kpi .k-sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:4px}
+.kpi .bars{display:flex;align-items:flex-end;gap:4px;height:40px;margin-top:12px}
+.kpi .bars i{flex:1;background:linear-gradient(180deg,var(--lime),#8fb32a);border-radius:3px 3px 0 0;min-height:4px;transition:height .6s cubic-bezier(.22,1,.36,1)}
+.kpi .healthbar{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}
+.kpi .healthbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lime),#7ddf64);transition:width .6s}
+/* toolbar + filters */
+.toolbar{display:flex;gap:10px;margin:36px 0 20px;flex-wrap:wrap;align-items:center}
+.toolbar input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:14px;background:var(--glass);color:var(--ink);font-family:inherit}
+.toolbar input::placeholder{color:#8e91c4}
+.toolbar select{border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;background:rgba(7,15,46,.6);color:var(--ink);font-family:inherit}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px;font-size:14px;color:var(--muted);transition:.2s}
-.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .25s,box-shadow .25s;opacity:0;transform:translateY(16px);animation:rise .5s forwards}
-.card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(31,76,44,.12)}
+.filters button{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--muted);transition:.2s;font-weight:600}
+.filters button.active{background:#fff;color:#0b0d12;border-color:#fff}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(8px);transition:transform .25s,background .25s,box-shadow .25s;opacity:0;transform:translateY(16px);animation:rise .5s forwards}
+.card:hover{transform:translateY(-6px);background:var(--glass2);box-shadow:0 20px 50px rgba(3,6,30,.45)}
 @keyframes rise{to{opacity:1;transform:none}}
 .card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-.card .emoji{font-size:38px}
-.stock{font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:999px;padding:3px 10px;background:#e6efe4;color:var(--accent-dark)}
-.stock.low{background:var(--warn-bg);color:var(--warn)}
-.stock.out{background:#f5e0dc;color:#a04030}
-.card h3{font-size:17px;margin-bottom:4px}
+.card .emoji{font-size:38px;filter:drop-shadow(0 4px 14px rgba(214,255,63,.25))}
+.stock{font-family:'JetBrains Mono',monospace;font-size:11px;border-radius:999px;padding:4px 11px;background:rgba(214,255,63,.14);color:var(--lime)}
+.stock.low{background:rgba(255,176,63,.14);color:var(--warn)}
+.stock.out{background:rgba(255,95,110,.14);color:var(--bad)}
+.card h3{font-size:16.5px;margin-bottom:3px;font-weight:700}
 .card .meta{font-size:12px;color:var(--muted);margin-bottom:10px}
-.spark{height:30px;width:100%;margin-bottom:12px}
+.spark{height:34px;width:100%;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center}
-.price{font-family:Fraunces,serif;font-size:22px;font-weight:700}
-.add{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:600;transition:.2s}
-.add:hover{background:var(--accent-dark)}
-.add:disabled{background:#c9c2b2;cursor:not-allowed}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:48px}
-.panel h2{font-family:Fraunces,serif;font-size:24px;margin-bottom:14px}
-.panel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
-.panel li{color:var(--muted);font-size:14.5px}
-.feed{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2;color:var(--muted);max-height:180px;overflow-y:auto}
-.feed b{color:var(--accent-dark);font-weight:600}
-footer{border-top:1px solid var(--line);padding:28px;text-align:center;font-size:14px;color:var(--muted)}
-footer a{color:var(--accent);font-weight:600;text-decoration:none}
+.price{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.add{background:var(--lime);color:#0b0d12;border:none;border-radius:999px;padding:10px 20px;font-size:13.5px;font-weight:700;transition:.2s}
+.add:hover{box-shadow:0 0 22px rgba(214,255,63,.5)}
+.add:disabled{background:rgba(255,255,255,.18);color:#8e91c4;cursor:not-allowed;box-shadow:none}
+/* panels */
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:26px;margin-top:46px;backdrop-filter:blur(8px)}
+.panel h2{font-size:21px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.panel h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.panel ul.plain{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.panel ul.plain li{color:var(--muted);font-size:14.5px}
+.feed{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:2.1;color:var(--muted);max-height:200px;overflow-y:auto}
+.feed b{color:var(--lime)}
+footer{border-top:1px solid var(--line);padding:30px;text-align:center;font-size:14px;color:var(--muted)}
+footer a{color:var(--lime);font-weight:700;text-decoration:none}
 /* drawer */
-.overlay{position:fixed;inset:0;background:rgba(29,43,31,.4);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.overlay{position:fixed;inset:0;background:rgba(3,6,24,.6);opacity:0;pointer-events:none;transition:.3s;z-index:90}
 .overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:-420px;width:min(420px,100vw);height:100vh;background:var(--surface);z-index:100;transition:right .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.15)}
+.drawer{position:fixed;top:0;right:-430px;width:min(430px,100vw);height:100vh;background:linear-gradient(170deg,#10124a,#1b1b7a);z-index:100;transition:right .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-16px 0 50px rgba(0,0,0,.5);border-left:1px solid var(--line)}
 .drawer.open{right:0}
-.drawer header{position:static;background:none;border-bottom:1px solid var(--line)}
-.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
-.drawer .dh h3{font-family:Fraunces,serif;font-size:20px}
-.drawer .dh button{background:none;border:none;font-size:22px;color:var(--muted)}
-.items{flex:1;overflow-y:auto;padding:10px 22px}
-.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:19px;font-weight:800}
+.dh button{background:none;border:none;font-size:22px;color:var(--muted)}
+.items{flex:1;overflow-y:auto;padding:10px 24px}
+.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
 .item .e{font-size:28px}
-.item .n{flex:1;font-size:14px;font-weight:600}
+.item .n{flex:1;font-size:14px;font-weight:700}
 .item .n small{display:block;font-weight:400;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px}
 .qty{display:flex;align-items:center;gap:8px}
-.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:15px}
-.dfoot{border-top:1px solid var(--line);padding:18px 22px}
-.dfoot .tot{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px;font-size:15px}
+.qty button{width:27px;height:27px;border-radius:50%;border:1px solid var(--line);background:var(--glass);font-size:15px;color:var(--ink)}
+.dfoot{border-top:1px solid var(--line);padding:20px 24px}
+.dfoot .tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;font-size:15px}
 .dfoot .tot.small{font-weight:400;color:var(--muted);font-size:13px}
-.checkout{width:100%;margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:13px;font-size:15px;font-weight:600}
-.checkout:hover{background:var(--accent-dark)}
+.checkout{width:100%;margin-top:12px;background:var(--lime);color:#0b0d12;border:none;border-radius:999px;padding:14px;font-size:15px;font-weight:800}
+.checkout:disabled{background:rgba(255,255,255,.15);color:#8e91c4}
 .empty-cart{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
-/* checkout modal */
-.modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,24,.65)}
 .modal.open{display:flex}
-.modal .box{background:var(--surface);border-radius:24px;padding:30px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;animation:pop .3s}
+.modal .box{background:linear-gradient(170deg,#141566,#1f1f8a);border:1px solid var(--line);border-radius:26px;padding:32px;max-width:470px;width:100%;max-height:90vh;overflow-y:auto;animation:pop .3s}
 @keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
-.box h3{font-family:Fraunces,serif;font-size:24px;margin-bottom:16px}
-.box label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.08em}
-.box input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--ink)}
+.box h3{font-size:24px;font-weight:800;margin-bottom:16px}
+.box label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:14px 0 5px;text-transform:uppercase;letter-spacing:.1em}
+.box input{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:14px;font-family:inherit;background:rgba(7,15,46,.5);color:var(--ink)}
 .pipeline{list-style:none;margin:16px 0}
-.pipeline li{font-family:'JetBrains Mono',monospace;font-size:13px;padding:7px 0;color:#b0a890;transition:color .3s}
-.pipeline li.done{color:var(--accent-dark)}
+.pipeline li{font-family:'JetBrains Mono',monospace;font-size:13px;padding:7px 0;color:#7a7eb8;transition:color .3s}
+.pipeline li.done{color:var(--lime)}
 .pipeline li.done::before{content:"✓ "}
 .pipeline li:not(.done)::before{content:"○ "}
-.order-id{font-family:'JetBrains Mono',monospace;background:var(--bg);border-radius:10px;padding:10px 14px;font-size:13px;margin:12px 0}
-.badge{position:fixed;bottom:18px;left:18px;background:var(--ink);color:#f6f3ea;font-family:'JetBrains Mono',monospace;font-size:11px;padding:8px 14px;border-radius:999px;opacity:.85;z-index:80}
-.toast{position:fixed;bottom:64px;right:18px;background:var(--accent-dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;z-index:120;max-width:320px}
+.order-id{font-family:'JetBrains Mono',monospace;background:rgba(7,15,46,.55);border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-size:13px;margin:12px 0}
+.badge{position:fixed;bottom:18px;left:18px;background:rgba(7,15,46,.85);border:1px solid var(--line);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;padding:8px 14px;border-radius:999px;z-index:80}
+.toast{position:fixed;bottom:64px;right:18px;background:#0b0d12;border:1px solid var(--lime);color:var(--lime);padding:13px 18px;border-radius:14px;font-size:13.5px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;z-index:120;max-width:330px;font-family:'JetBrains Mono',monospace}
 .toast.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <header><div class="nav">
-  <span class="logo">⛰ Basecamp Outfitters</span>
+  <span class="logo">⛰ Basecamp<span>Outfitters</span></span>
   <button class="cart-pill" id="cartBtn" onclick="openDrawer()">🛒 0 · $0.00</button>
 </div></header>
 <main>
   <section class="hero">
-    <p class="kicker">Demo store · fully working cart & checkout</p>
-    <h1>Gear that moves.<br><em>Inventory that thinks.</em></h1>
-    <p>A working storefront: search, sort, cart, checkout, live inventory that decrements with every order, and an automation pipeline you can watch run. Your cart and orders persist between visits.</p>
-    <span class="simtag"><span class="dot"></span> LIVE: other customers are shopping — watch stock drain & auto-restock</span>
+    <span class="pill-badge"><span class="dot"></span> Live store — other customers shopping now</span>
+    <h1>Every product.<br><span class="soft">One self-running store.</span></h1>
+    <p class="lead">A working storefront wired like a real operation: live KPIs, stock that drains as customers buy, and purchase orders that fire themselves the moment cover runs low.</p>
     <canvas id="bg3d"></canvas>
   </section>
 
-  <div class="alert">
-    <p class="t">⚡ Automated stockout alerts (recomputed live from sales velocity)</p>
-    <div id="alerts"></div>
+  <!-- Live KPI dashboard -->
+  <div class="kpis">
+    <div class="kpi"><div class="k-head"><span class="k-ic">▲</span> Revenue today</div>
+      <div class="k-val" id="kRev">$0</div>
+      <div class="k-sub" id="kRevSub">live · all channels</div>
+      <div class="bars" id="kBars"></div></div>
+    <div class="kpi"><div class="k-head"><span class="k-ic">🧾</span> Orders</div>
+      <div class="k-val" id="kOrd">0</div>
+      <div class="k-sub">yours + live shoppers</div>
+      <div class="bars" id="kBars2"></div></div>
+    <div class="kpi"><div class="k-head"><span class="k-ic">📦</span> Units in stock</div>
+      <div class="k-val" id="kStock">0</div>
+      <div class="k-sub" id="kStockSub"></div>
+      <div class="healthbar"><i id="kHealth"></i></div></div>
+    <div class="kpi"><div class="k-head"><span class="k-ic">⚡</span> Automation</div>
+      <div class="k-val" id="kAuto">0</div>
+      <div class="k-sub">purchase orders auto-sent</div>
+      <div class="bars" id="kBars3"></div></div>
   </div>
 
   <div class="toolbar">
@@ -133,17 +162,17 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
   <div class="grid" id="grid"></div>
 
   <div class="panel">
-    <h2>Automation log</h2>
+    <h2><span class="dot"></span> Automation log</h2>
     <div class="feed" id="feed"><b>→</b> system ready · inventory synced · alerts armed</div>
   </div>
 
   <div class="panel">
-    <h2>What's automated here</h2>
-    <ul>
-      <li>→ Inventory decrements on every order, stock badges update live</li>
-      <li>→ Stockout alerts recompute from stock ÷ sales velocity</li>
-      <li>→ Checkout fires a visible pipeline: order → inventory → restock check → receipt</li>
-      <li>→ Cart, orders and inventory persist in your browser between visits</li>
+    <h2><span class="dot"></span> What's running itself here</h2>
+    <ul class="plain">
+      <li>→ Live KPI dashboard recomputed on every sale</li>
+      <li>→ Stock drains with each order; badges update in real time</li>
+      <li>→ Low cover → automatic purchase order → self-restock</li>
+      <li>→ Checkout fires a visible pipeline; everything persists in your browser</li>
     </ul>
   </div>
 </main>
@@ -161,10 +190,7 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
   </div>
 </aside>
 
-<div class="modal" id="modal">
-  <div class="box" id="modalBox"></div>
-</div>
-
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <span class="badge">live demo — sample data</span>
 <div class="toast" id="toast"></div>
 <script>
@@ -180,23 +206,39 @@ const SV=(k,v)=>localStorage.setItem("bo_"+k,JSON.stringify(v));
 let P=LS("inv")||DEFAULTS.map(p=>({...p}));
 let cart=LS("cart")||{};
 let cat="All";
+let revToday=LS("rev")||1240, ordersToday=LS("ord")||17, autoPOs=LS("pos")||3;
 const cats=["All","Footwear","Gear","Apparel"];
 const $=id=>document.getElementById(id);
 
 function log(msg){const f=$("feed");f.innerHTML=`<b>→</b> ${new Date().toLocaleTimeString()} · ${msg}<br>`+f.innerHTML}
 let toastTimer;function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
 
-function spark(c,seed){const ctx=c.getContext("2d");const w=c.width=c.offsetWidth*2,h=c.height=60;
- ctx.strokeStyle="#2e6b3e";ctx.lineWidth=2.5;ctx.beginPath();let r=seed;
- for(let i=0;i<=20;i++){r=(r*9301+49297)%233280;const y=h-8-(r/233280)*(h-16);
-  i?ctx.lineTo(i/20*w,y):ctx.moveTo(0,y)}ctx.stroke()}
+function miniBars(el,seed,n=10){let r=seed,h="";
+ for(let i=0;i<n;i++){r=(r*9301+49297)%233280;h+=`<i style="height:${20+(r/233280)*80}%"></i>`}
+ el.innerHTML=h}
+function paintKPIs(){
+ $("kRev").textContent="$"+revToday.toLocaleString(undefined,{maximumFractionDigits:0});
+ $("kRevSub").textContent=`live · ${new Date().toLocaleTimeString()}`;
+ $("kOrd").textContent=ordersToday;
+ const units=P.reduce((s,p)=>s+p.stock,0);
+ $("kStock").textContent=units;
+ const risky=P.filter(p=>p.stock>0&&p.stock/p.vel<7).length,out=P.filter(p=>p.stock<=0).length;
+ $("kStockSub").textContent=out?`⚠ ${out} SKU out · ${risky} low`:risky?`${risky} SKU below 7d cover`:"all SKUs healthy";
+ $("kHealth").style.width=Math.min(100,units/300*100)+"%";
+ $("kAuto").textContent=autoPOs;
+ SV("rev",revToday);SV("ord",ordersToday);SV("pos",autoPOs)}
 
-function renderAlerts(){const low=P.filter(p=>p.stock>0&&p.stock/p.vel<7);const out=P.filter(p=>p.stock<=0);
- $("alerts").innerHTML=(out.map(p=>`<span class="chip">🔴 ${p.emoji} ${p.name}: OUT OF STOCK → rush PO sent to supplier</span>`).join(""))+
- (low.map(p=>`<span class="chip">${p.emoji} ${p.name}: ${Math.floor(p.stock/p.vel)} days of cover → reorder triggered</span>`).join(""))||'<span class="chip">✅ all SKUs healthy — no action needed</span>'}
+function spark(c,seed){const ctx=c.getContext("2d");const w=c.width=c.offsetWidth*2,h=c.height=68;
+ let r=seed;const vals=[];for(let i=0;i<12;i++){r=(r*9301+49297)%233280;vals.push(r/233280)}
+ const bw=w/12-4;
+ vals.forEach((v,i)=>{const bh=8+v*(h-14);
+  const g=ctx.createLinearGradient(0,h-bh,0,h);
+  g.addColorStop(0,"#d6ff3f");g.addColorStop(1,"rgba(214,255,63,.25)");
+  ctx.fillStyle=g;ctx.beginPath();
+  ctx.roundRect(i*(bw+4),h-bh,bw,bh,3);ctx.fill()})}
 
-function render(){renderAlerts();
- $("filters").innerHTML=cats.map(c=>`<button class="${c===cat?'active':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
+function renderFilters(){$("filters").innerHTML=cats.map(c=>`<button class="${c===cat?'active':''}" onclick="cat='${c}';render()">${c}</button>`).join("")}
+function render(){renderFilters();paintKPIs();
  const q=$("search").value.toLowerCase();const sort=$("sort").value;
  let shown=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q));
  if(sort==="plo")shown.sort((a,b)=>a.price-b.price);
@@ -215,7 +257,7 @@ function render(){renderAlerts();
  updateCartPill();renderDrawer()}
 
 function add(id){const p=P.find(x=>x.id===id);const inCart=cart[id]||0;
- if(inCart>=p.stock){toast("⚠️ Only "+p.stock+" left — all in your cart");return}
+ if(inCart>=p.stock){toast("⚠ only "+p.stock+" left — all in your cart");return}
  cart[id]=inCart+1;SV("cart",cart);updateCartPill();renderDrawer();
  toast(`${p.emoji} ${p.name} added`);log(`cart event: +1 ${p.name}`)}
 function updateCartPill(){const n=Object.values(cart).reduce((a,b)=>a+b,0);
@@ -243,7 +285,7 @@ function openCheckout(){if(!Object.keys(cart).length)return;closeDrawer();
  $("modalBox").innerHTML=`<h3>Checkout</h3>
   <label>Name</label><input id="cn" placeholder="Jamie Trail" value="${LS("name")||""}">
   <label>Email (for the receipt)</label><input id="ce" placeholder="jamie@example.com" value="${LS("email")||""}">
-  <p style="font-size:12px;color:var(--muted);margin-top:10px">Demo checkout — no payment is taken and nothing is sent anywhere. Data stays in your browser.</p>
+  <p style="font-size:12px;color:var(--muted);margin-top:12px">Demo checkout — no payment is taken and nothing is sent anywhere. Data stays in your browser.</p>
   <button class="checkout" onclick="placeOrder()">Place order</button>
   <button class="checkout" style="background:none;color:var(--muted);margin-top:4px" onclick="$('modal').classList.remove('open')">Cancel</button>`;
  $("modal").classList.add("open")}
@@ -253,7 +295,7 @@ function placeOrder(){const name=$("cn").value||"Guest";SV("name",name);SV("emai
  const total=lines.reduce((s,l)=>s+l.t,0);
  Object.entries(cart).forEach(([id,q])=>{const p=P.find(x=>x.id==id);p.stock=Math.max(0,p.stock-q)});
  SV("inv",P);const orders=LS("orders")||[];orders.push({oid,name,lines,total,at:new Date().toISOString()});SV("orders",orders);
- cart={};SV("cart",cart);
+ cart={};SV("cart",cart);revToday+=total;ordersToday++;
  const steps=["Order received & logged","Inventory decremented","Stockout check run","Receipt emailed to customer","Order posted to fulfillment queue"];
  $("modalBox").innerHTML=`<h3>✅ Order placed, ${name.split(" ")[0]}!</h3>
   <div class="order-id">Order ${oid} · $${total.toFixed(2)}</div>
@@ -261,7 +303,8 @@ function placeOrder(){const name=$("cn").value||"Guest";SV("name",name);SV("emai
   <ul class="pipeline">${steps.map((s,i)=>`<li id="st${i}">${s}</li>`).join("")}</ul>
   <button class="checkout" onclick="$('modal').classList.remove('open')">Done</button>`;
  steps.forEach((s,i)=>setTimeout(()=>{$("st"+i)?.classList.add("done");log(`order ${oid}: ${s.toLowerCase()}`);
-  if(i===steps.length-1){render();toast("📦 "+oid+" complete — inventory updated")}},600+i*700))}
+  if(i===steps.length-1){render();toast("📦 "+oid+" complete — KPIs updated")}},600+i*700))}
+miniBars($("kBars"),7919);miniBars($("kBars2"),104729);miniBars($("kBars3"),1299709);
 render();
 log("session loaded · "+((LS("orders")||[]).length)+" previous order(s) on record");
 
@@ -271,18 +314,19 @@ setInterval(()=>{
  const inStock=P.filter(p=>p.stock>0);if(!inStock.length)return;
  const p=inStock[Math.floor(Math.random()*inStock.length)];
  p.stock=Math.max(0,p.stock-1);SV("inv",P);
+ revToday+=p.price;ordersToday++;
  log(`🛍 ${SHOPPERS[Math.floor(Math.random()*SHOPPERS.length)]} bought 1× ${p.name} — stock now ${p.stock}`);
- if(p.stock>0&&p.stock/p.vel<7&&!p.po){p.po=true;
+ if(p.stock>0&&p.stock/p.vel<7&&!p.po){p.po=true;autoPOs++;
   log(`⚡ AUTO: ${p.name} below 7 days of cover → purchase order sent (24 units, ETA 12s)`);
   setTimeout(()=>{p.stock+=24;p.po=false;SV("inv",P);
    log(`📦 AUTO: PO received — ${p.name} restocked to ${p.stock}`);render()},12000)}
- if(p.stock===0&&!p.po){p.po=true;
+ if(p.stock===0&&!p.po){p.po=true;autoPOs++;
   log(`🔴 AUTO: ${p.name} stocked out → rush PO sent (ETA 9s)`);
   setTimeout(()=>{p.stock+=30;p.po=false;SV("inv",P);
    log(`📦 AUTO: rush PO received — ${p.name} back with ${p.stock}`);render()},9000)}
  render()},8000);
 
-/* ---- 3D floating crates (Three.js) ---- */
+/* ---- 3D floating crates (Three.js) — Insights palette ---- */
 (function(){const s=document.createElement("script");
  s.src="https://unpkg.com/three@0.160.0/build/three.min.js";
  s.onload=()=>{const cv=document.getElementById("bg3d");if(!cv)return;
@@ -291,13 +335,14 @@ setInterval(()=>{
   ren.setSize(W,H);ren.setPixelRatio(Math.min(devicePixelRatio,2));
   const sc=new THREE.Scene();
   const cam=new THREE.PerspectiveCamera(50,W/H,.1,100);cam.position.z=7;
-  sc.add(new THREE.AmbientLight(0xffffff,.7));
-  const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(3,4,5);sc.add(dl);
+  sc.add(new THREE.AmbientLight(0xffffff,.75));
+  const dl=new THREE.DirectionalLight(0xd6ff3f,.9);dl.position.set(3,4,5);sc.add(dl);
+  const dl2=new THREE.DirectionalLight(0x6e86ff,1);dl2.position.set(-3,-2,4);sc.add(dl2);
   const group=new THREE.Group();
   const geo=new THREE.BoxGeometry(1,1,1);
   for(let i=0;i<9;i++){
-   const solid=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:i%3?0x2e6b3e:0x9a6b1f,roughness:.5,metalness:.1}));
-   const wire=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x1d2b1f}));
+   const solid=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:i%3?0x2447ff:0xd6ff3f,roughness:.35,metalness:.25}));
+   const wire=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.35}));
    solid.add(wire);
    const sz=.5+Math.random()*.9;solid.scale.setScalar(sz);
    solid.position.set((Math.random()-.5)*5,(Math.random()-.5)*4,(Math.random()-.5)*3);
