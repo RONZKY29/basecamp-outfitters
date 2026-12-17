@@ -16,7 +16,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(246,243,234,.92);backdro
 .cart-pill{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;transition:transform .2s}
 .cart-pill.pop{transform:scale(1.12)}
 main{max-width:1100px;margin:0 auto;padding:0 24px 80px}
-.hero{padding:64px 0 36px}
+.hero{padding:64px 0 36px;position:relative}
+#bg3d{position:absolute;right:-40px;top:10px;width:min(420px,45vw);height:340px;pointer-events:none;opacity:.9}
+@media(max-width:760px){#bg3d{opacity:.25;right:-80px}}
+.simtag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-dark);background:#e6efe4;border-radius:999px;padding:6px 16px}
+.simtag .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
 .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
 h1{font-family:Fraunces,serif;font-size:clamp(38px,6vw,60px);line-height:1.05;margin:12px 0 16px}
 h1 em{color:var(--accent);font-style:italic}
@@ -106,6 +111,8 @@ footer a{color:var(--accent);font-weight:600;text-decoration:none}
     <p class="kicker">Demo store · fully working cart & checkout</p>
     <h1>Gear that moves.<br><em>Inventory that thinks.</em></h1>
     <p>A working storefront: search, sort, cart, checkout, live inventory that decrements with every order, and an automation pipeline you can watch run. Your cart and orders persist between visits.</p>
+    <span class="simtag"><span class="dot"></span> LIVE: other customers are shopping — watch stock drain & auto-restock</span>
+    <canvas id="bg3d"></canvas>
   </section>
 
   <div class="alert">
@@ -257,6 +264,53 @@ function placeOrder(){const name=$("cn").value||"Guest";SV("name",name);SV("emai
   if(i===steps.length-1){render();toast("📦 "+oid+" complete — inventory updated")}},600+i*700))}
 render();
 log("session loaded · "+((LS("orders")||[]).length)+" previous order(s) on record");
+
+/* ---- LIVE MARKET SIMULATION: other shoppers + auto-restock ---- */
+const SHOPPERS=["Alex M.","Sam K.","Rivera P.","Jo L.","Casey T."];
+setInterval(()=>{
+ const inStock=P.filter(p=>p.stock>0);if(!inStock.length)return;
+ const p=inStock[Math.floor(Math.random()*inStock.length)];
+ p.stock=Math.max(0,p.stock-1);SV("inv",P);
+ log(`🛍 ${SHOPPERS[Math.floor(Math.random()*SHOPPERS.length)]} bought 1× ${p.name} — stock now ${p.stock}`);
+ if(p.stock>0&&p.stock/p.vel<7&&!p.po){p.po=true;
+  log(`⚡ AUTO: ${p.name} below 7 days of cover → purchase order sent (24 units, ETA 12s)`);
+  setTimeout(()=>{p.stock+=24;p.po=false;SV("inv",P);
+   log(`📦 AUTO: PO received — ${p.name} restocked to ${p.stock}`);render()},12000)}
+ if(p.stock===0&&!p.po){p.po=true;
+  log(`🔴 AUTO: ${p.name} stocked out → rush PO sent (ETA 9s)`);
+  setTimeout(()=>{p.stock+=30;p.po=false;SV("inv",P);
+   log(`📦 AUTO: rush PO received — ${p.name} back with ${p.stock}`);render()},9000)}
+ render()},8000);
+
+/* ---- 3D floating crates (Three.js) ---- */
+(function(){const s=document.createElement("script");
+ s.src="https://unpkg.com/three@0.160.0/build/three.min.js";
+ s.onload=()=>{const cv=document.getElementById("bg3d");if(!cv)return;
+  const W=cv.offsetWidth,H=cv.offsetHeight;
+  const ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  ren.setSize(W,H);ren.setPixelRatio(Math.min(devicePixelRatio,2));
+  const sc=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(50,W/H,.1,100);cam.position.z=7;
+  sc.add(new THREE.AmbientLight(0xffffff,.7));
+  const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(3,4,5);sc.add(dl);
+  const group=new THREE.Group();
+  const geo=new THREE.BoxGeometry(1,1,1);
+  for(let i=0;i<9;i++){
+   const solid=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:i%3?0x2e6b3e:0x9a6b1f,roughness:.5,metalness:.1}));
+   const wire=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x1d2b1f}));
+   solid.add(wire);
+   const sz=.5+Math.random()*.9;solid.scale.setScalar(sz);
+   solid.position.set((Math.random()-.5)*5,(Math.random()-.5)*4,(Math.random()-.5)*3);
+   solid.rotation.set(Math.random()*3,Math.random()*3,0);
+   solid.userData={r:(Math.random()-.5)*.02,f:Math.random()*6,a:.2+Math.random()*.4};
+   group.add(solid)}
+  sc.add(group);let t=0;
+  (function anim(){requestAnimationFrame(anim);t+=.016;
+   group.rotation.y=Math.sin(t*.2)*.3;
+   group.children.forEach(m=>{m.rotation.x+=m.userData.r;m.rotation.y+=m.userData.r*1.3;
+    m.position.y+=Math.sin(t+m.userData.f)*.003*m.userData.a*10});
+   ren.render(sc,cam)})()};
+ document.head.appendChild(s)})();
 </script>
 </body>
 </html>
